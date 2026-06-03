@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Book Space | Бронювання{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Бронювання книги</h2>
+    <form method="post">
+        <label for="name">Ваше ім'я</label>
+        <input id="name" name="name" type="text" placeholder="Ім'я писати сюди" required>
+
+        <label for="book_title">Назва книги</label>
+        <input id="book_title" name="book_title" type="text" list="book-options" placeholder="А сюди писати назву книги"
+            required>
+        <datalist id="book-options">
+            {% for book in books %}
+            <option value="{{ book.title }}">
+                {% endfor %}
+        </datalist>
+
+        <button type="submit">Забронювати</button>
+    </form>
+
+    {% if reader_name and book_title %}
+    <div class="result">
+        Дякуємо, {{ reader_name }}! Книгу "{{ book_title }}" заброньовано для вас.
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Book Space | Головна{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Міні-бібліотека студента</h2>
+    <p>
+        Тут можна подивитися добірку книг та залишити запит на бронювання.
+    </p>
+    <p>Зараз у списку {{ books_count }} книги.</p>
+</section>
+{% endblock %}
